@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" font-family="Segoe UI,Arial,sans-serif" font-size="15">
+<title>Architecture</title>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f4d34"/></marker></defs>
+<g fill="#eef5df" stroke="#1f4d34" stroke-width="2">
+<rect x="10" y="60" width="150" height="80" rx="10"/><rect x="230" y="60" width="150" height="80" rx="10"/><rect x="450" y="60" width="130" height="80" rx="10"/><rect x="630" y="60" width="120" height="80" rx="10"/></g>
+<g fill="#14261c" text-anchor="middle"><text x="85" y="95" font-weight="700">Browser</text><text x="85" y="117">HTML, CSS, JS</text>
+<text x="305" y="95" font-weight="700">Apache + PHP</text><text x="305" y="117">api.php</text>
+<text x="515" y="95" font-weight="700">PDO</text><text x="515" y="117">prepared SQL</text>
+<text x="690" y="95" font-weight="700">MySQL</text><text x="690" y="117">fieldguide_gmo</text>
+<text x="195" y="50">HTTP POST</text><text x="195" y="170">JSON reply</text><text x="415" y="50">INSERT</text><text x="415" y="170">new ID</text></g>
+<g stroke="#1f4d34" stroke-width="2" marker-end="url(#a)"><line x1="160" y1="80" x2="228" y2="80"/><line x1="380" y1="80" x2="448" y2="80"/><line x1="580" y1="80" x2="628" y2="80"/>
+<line x1="228" y1="120" x2="162" y2="120"/><line x1="448" y1="120" x2="382" y2="120"/></g></svg>

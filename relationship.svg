@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" font-family="Segoe UI,Arial,sans-serif" font-size="15">
+<title>Database relationship</title>
+<g fill="#eef5df" stroke="#1f4d34" stroke-width="2"><rect x="20" y="30" width="230" height="130" rx="8"/><rect x="400" y="20" width="280" height="200" rx="8"/></g>
+<rect x="20" y="30" width="230" height="30" fill="#1f4d34"/><rect x="400" y="20" width="280" height="30" fill="#1f4d34"/>
+<g fill="#fff" font-weight="700"><text x="35" y="51">crops</text><text x="415" y="41">enquiries</text></g>
+<g fill="#14261c"><text x="35" y="90">PK  id (VARCHAR 24)</text><text x="35" y="115">name (VARCHAR 80)</text><text x="35" y="140">category (VARCHAR 24)</text>
+<text x="415" y="75">PK  id (INT, auto)</text><text x="415" y="100">FK  crop_id</text><text x="415" y="125">visitor_name</text><text x="415" y="150">email</text><text x="415" y="175">question</text><text x="415" y="200">created_at</text>
+<text x="300" y="85">1</text><text x="370" y="85">many</text></g>
+<line x1="250" y1="95" x2="400" y2="95" stroke="#1f4d34" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="262" y="125" fill="#14261c" font-size="13">fk_enquiry_crop</text></svg>
