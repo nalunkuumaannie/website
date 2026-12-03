@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Defense | Fieldguide</title><link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap nav"><a class="brand" href="./"><span class="mark" aria-hidden="true">✳</span> Fieldguide</a><nav aria-label="Guide navigation"><a href="./">Back to website</a><a href="#demo">Live demo</a><a href="#rubric">Marksheet</a></nav></div></header>
+<main class="wrap guide">
+<p class="eyebrow">DEPARTMENT OF COMPUTING AND INFORMATICS</p>
+<h1>Project defense guide</h1>
+<p><strong>Project title:</strong> Fieldguide — GMO Crop Catalogue and Enquiry System<br><strong>Course unit:</strong> Web Design and Application Development</p>
+<p>Use these sample answers to rehearse. Update the testing and methodology answers with what you personally did and observed.</p>
+
+<h2>The ten defense questions</h2>
+<details open><summary>1. What motivated the project and what problem does it solve?</summary>
+<p>I wanted an easy way for students and other visitors to find examples of GMO crops and understand how their traits relate to uses in agriculture. Information is often spread across several sources. Fieldguide brings the crop name, trait, common uses and source links into one searchable catalogue. It also gives visitors a structured way to submit crop-specific questions.</p></details>
+<details><summary>2. What were the objectives and how did the system achieve them?</summary>
+<p><strong>General objective:</strong> To develop an educational web application for exploring GMO crop examples and recording enquiries.</p>
+<ul><li>Present four crop examples with images, traits and uses through reusable catalogue cards.</li><li>Make information easy to find by combining text search, category filters and expandable details.</li><li>Record crop-specific enquiries in a relational database and return a reference after each successful submission.</li><li>Support local demonstration on screens of different sizes through a responsive layout and locally stored images.</li></ul></details>
+<details><summary>3. What existing systems did you review?</summary>
+<p>The FDA crop guide presents narrative explanations of crops and their uses. The USDA bioengineered foods list identifies relevant crop and food examples in a regulatory context. Fieldguide uses these as references and adds a combined search and category filter, compact trait-and-use summaries, and a crop-linked enquiry form for this project’s audience. Both sources are linked below.</p></details>
+<details><summary>4. What methodology did you use and why?</summary>
+<p>The prototype used document review and iterative prototyping. The assignment requirements established the features and assessment constraints. The FDA and USDA pages provided crop examples and terminology. Work was divided into catalogue layout, search and filters, enquiry storage, and verification. That approach allowed the interface to be checked early and the PHP and database work to be added as a separate increment.</p></details>
+<details><summary>5. What were the functional and non-functional requirements?</summary>
+<div class="table-scroll"><table><thead><tr><th>Type</th><th>Requirement and implementation</th></tr></thead><tbody>
+<tr><td>Functional</td><td>Browse, search, filter and expand crop details. JavaScript renders matching records and reports the number shown.</td></tr>
+<tr><td>Functional</td><td>Submit a question linked to a crop. HTML and PHP validate input. PHP saves the record and returns a reference.</td></tr>
+<tr><td>Non-functional</td><td>Usability and responsiveness. CSS reflows cards, navigation and forms. Explicit input labels, keyboard focus, image descriptions and status messages support interaction.</td></tr>
+<tr><td>Non-functional</td><td>Data integrity and reliability. Prepared SQL statements bind input as values. A foreign key enforces crop relationships. Database failures produce a recoverable message.</td></tr>
+<tr><td>Non-functional</td><td>Local availability. Styles, scripts and photographs ship with the application for use without internet access.</td></tr>
+</tbody></table></div></details>
+<details><summary>6. How does the architecture, database and user interaction work?</summary>
+<h3>Application architecture</h3>
+<figure class="diagram"><img src="assets/architecture.svg" alt="Browser sends an HTTP POST to Apache and PHP. PHP inserts into MySQL using PDO. The database returns an ID and PHP sends a JSON response."></figure>
+<p>Apache serves the static files. Search runs in the browser. Submitting the form sends an HTTP POST to PHP, which validates the values and inserts one row. PHP returns a JSON response, and JavaScript displays the reference or error.</p>
+<h3>Database relationship</h3>
+<figure class="diagram"><img src="assets/relationship.svg" alt="One crop can have many enquiries. enquiries.crop_id is a foreign key referencing the crops.id primary key."></figure>
+<p><code>crops</code> stores the ID, name and category. <code>enquiries</code> stores the generated ID, crop ID, name, email, question and creation time. The catalogue content is bundled in JavaScript, and the SQL seed provides the corresponding crop IDs for referential integrity.</p>
+<h3>User interaction</h3>
+<div class="diagram"><strong>Visitor</strong> → search/filter → open crop details → select crop → enter enquiry → receive reference</div>
+<p>For validation errors, the visitor can correct their input and retry. During the defense, the presenter can open phpMyAdmin to show the saved database row.</p>
+</details>
+<details><summary>7. What technologies were used and why?</summary>
+<ul><li><strong>HTML5:</strong> Semantic structure, form labels and built-in validation.</li><li><strong>CSS3:</strong> Grid, Flexbox, fluid type and media queries for a responsive layout without a framework.</li><li><strong>JavaScript:</strong> Instant catalogue filtering and asynchronous form submission using Fetch.</li><li><strong>PHP and PDO:</strong> Server-side validation and parameterised SQL on XAMPP.</li><li><strong>MySQL/MariaDB:</strong> Persistent records, keys and relationships.</li><li><strong>Apache and phpMyAdmin:</strong> Local HTTP hosting and visual database inspection through XAMPP.</li></ul></details>
+<details><summary>8. How do the major features address the problem?</summary>
+<p>Use the live demo below. Show that the visitor can find a crop by its name, use or trait, read a compact summary, and submit a question already linked to the crop. Show the database row to demonstrate that the question is retained after refresh.</p></details>
+<details><summary>9. How did you test functionality, usability and reliability?</summary>
+<p>Use the test matrix below and record what you observe on your machine. For functionality, try a valid and invalid submission. For usability, navigate by keyboard and repeat the catalogue task at a mobile viewport. For reliability, refresh after a successful save, verify the row, and demonstrate a clear failure message with MySQL stopped.</p></details>
+<details><summary>10. What challenges, limitations and future improvements are there?</summary>
+<p>Implementation challenges included keeping the layout readable across screen sizes, coordinating client and server validation, and packaging local images for an offline defense. This prototype covers four educational examples and saves enquiries locally. Future work could add a password-protected staff dashboard, store the complete crop catalogue in the database, introduce enquiry replies, add more sourced crop entries and run formal usability sessions with students.</p></details>
+
+<h2 id="demo">Live demonstration</h2>
+<ol>
+<li>Open <a href="./">Fieldguide</a>. Explain the problem and objectives while showing the homepage.</li>
+<li>Click <strong>Oilseeds</strong>. Point out soybean and canola. Search for <strong>margarine</strong> to show only canola. Clear the search and select <strong>All crops</strong>.</li>
+<li>Expand papaya’s <strong>Crop details</strong>. Click <strong>Ask about papaya</strong> and show the preselected crop.</li>
+<li>Use <strong>Demo Student</strong>, <strong>student@example.com</strong> and <strong>Where can I read more about Rainbow papaya?</strong> Submit and note the FG reference.</li>
+<li>In phpMyAdmin, open <strong>fieldguide_gmo → enquiries → Browse</strong>. Match the saved ID to the number in the reference. Show <strong>Structure</strong> for the keys.</li>
+<li>Open browser developer tools, toggle device mode and show the website around 390 pixels wide. Tab through the navigation and form.</li>
+</ol>
+<h2>Test matrix</h2>
+<p>Prototype checks confirmed combined search and category filtering, the empty state, and crop preselection in Chrome. The PHP and MariaDB checks confirmed invalid-email rejection, successful recording of an enquiry, and the database outage response. Repeat the checklist on your XAMPP setup before presenting.</p>
+<div class="table-scroll"><table><thead><tr><th>Check</th><th>Expected result</th></tr></thead><tbody>
+<tr><td>Search for oil under Oilseeds</td><td>Soybean and canola are shown.</td></tr>
+<tr><td>Search for a crop absent from the list</td><td>Zero crop results and a clear empty-state message.</td></tr>
+<tr><td>Open a card's enquiry link</td><td>The matching crop is selected in the form.</td></tr>
+<tr><td>Submit with an invalid email</td><td>Validation blocks the submission. No record is added.</td></tr>
+<tr><td>Submit a valid enquiry and refresh</td><td>An FG reference appears after submission. The matching row remains in phpMyAdmin.</td></tr>
+<tr><td>Stop MySQL, then submit a valid enquiry</td><td>A database error message appears and the typed details remain. Restart MySQL and retry.</td></tr>
+<tr><td>Try desktop and mobile sizes in Chrome and another browser</td><td>Cards and form reflow without page overflow. Links, filters and inputs remain usable.</td></tr>
+<tr><td>Disconnect internet while Apache and MySQL run</td><td>Local photos, catalogue and enquiry submission still work.</td></tr>
+</tbody></table></div>
+
+<h2 id="rubric">Marksheet walkthrough</h2>
+<div class="table-scroll"><table><thead><tr><th>Criterion</th><th>Max</th><th>What to show</th></tr></thead><tbody>
+<tr><td>Introduction, problem and objectives</td><td>7</td><td>Questions 1–2 and the homepage.</td></tr>
+<tr><td>Design, layout and appearance</td><td>7</td><td>Photography, visual hierarchy, colour palette and consistent card layout.</td></tr>
+<tr><td>Navigation and usability</td><td>7</td><td>Navigation links, keyboard focus, search feedback and form labels.</td></tr>
+<tr><td>Functionality and implementation</td><td>14</td><td>Search plus filters, crop details, preselection, validation and saved enquiry reference.</td></tr>
+<tr><td>Code quality and development</td><td>7</td><td>Explain <code>renderCatalogue()</code>, function responsibilities, and PDO placeholders.</td></tr>
+<tr><td>Database design and integration</td><td>7</td><td>Show both tables, the primary and foreign keys and the saved row.</td></tr>
+<tr><td>Responsiveness and compatibility</td><td>7</td><td>Resize from desktop to mobile. Repeat a task in another installed browser.</td></tr>
+<tr><td>Creativity and originality</td><td>4</td><td>Explain how the trait, use and enquiry are tied together on each crop card.</td></tr>
+<tr><td>Presentation and demonstration</td><td>6</td><td>Follow the live walkthrough with sample data.</td></tr>
+<tr><td>Technical questions</td><td>4</td><td>Explain the POST request, JSON response, relational keys and failed save behavior.</td></tr>
+</tbody></table></div>
+
+<h2 id="credits">Sources and photo credits</h2>
+<ul>
+<li><a href="https://www.fda.gov/food/agricultural-biotechnology/gmo-crops-animal-food-and-beyond">FDA — GMO Crops, Animal Food, and Beyond</a></li>
+<li><a href="https://www.ams.usda.gov/rules-regulations/be/bioengineered-foods-list">USDA — List of Bioengineered Foods</a></li>
+<li>The landscape and crop images in <code>assets/</code> are original illustrations made for this project. If you replace them with photographs, list each photographer and source here.</li>
+</ul>
+</main>
+<footer><div class="wrap foot"><a href="./">Return to the catalogue</a><span>Fieldguide · Project defense</span></div></footer>
+</body></html>

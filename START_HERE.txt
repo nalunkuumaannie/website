@@ -1,0 +1,50 @@
+FIELDGUIDE — GMO CROP CATALOGUE AND ENQUIRY SYSTEM
+Web Design and Application Development mini project
+
+RUN ON WINDOWS WITH XAMPP
+1. Extract the ZIP. Copy the folder gmo-fieldguide into C:\xampp\htdocs.
+   Check that C:\xampp\htdocs\gmo-fieldguide\index.html exists.
+2. Open the XAMPP Control Panel and start Apache and MySQL.
+3. In your browser open http://localhost/phpmyadmin/
+   Choose Import, select database.sql from the gmo-fieldguide folder,
+   and click Import or Go. The script creates fieldguide_gmo and two tables.
+4. Open http://localhost/gmo-fieldguide/
+5. Open Defense guide from the top menu for the Q&A, diagrams,
+   demonstration sequence, testing checklist and marksheet walkthrough.
+
+SETUP NOTES
+Use XAMPP with PHP 7.4+ and PDO MySQL and mbstring enabled.
+config.php uses the standard local XAMPP settings (127.0.0.1, port 3306,
+root, blank password). If your local database settings differ, change
+the connection values in config.php. Use the Apache port in your browser
+URL if Apache is configured on a port other than 80.
+On macOS or Linux use the htdocs directory of your XAMPP installation.
+
+If the enquiry cannot connect, check that MySQL is running, import
+database.sql and check config.php. Use the localhost address for the
+full demo. The catalogue also works by opening index.html directly
+and the enquiry needs the PHP server and database.
+
+PROJECT FILES
+index.html          Homepage, catalogue controls and enquiry form
+defense.html        Defense questions, diagrams, rubric and test matrix
+assets/style.css    Layout, colour, typography and responsive styles
+assets/app.js       Crop content, search, category filters, AJAX form
+api.php             Server validation, SQL insert and JSON response
+config.php          PDO connection settings
+database.sql        Database, two tables, foreign key and seed crop IDs
+assets/*.jpg        Local copies of online photographs for offline use
+
+Use sample details in the live demonstration. The application is an
+educational localhost prototype. Source articles and photo credits
+are linked from the defense guide and require internet to open.
+
+IF http://localhost/gmo-fieldguide/ SHOWS "NOT FOUND"
+Double-click run-with-php.bat (or run C:\xampp\php\php.exe -S localhost:8000
+inside this folder) and open http://localhost:8000/ instead. This skips
+Apache. MySQL must still be running and database.sql must be imported.
+
+IMAGES
+assets/*.jpg are illustrations generated for this project. To use real
+photographs, replace the files keeping the same names (hero.jpg, maize.jpg,
+soybean.jpg, canola.jpg, papaya.jpg) and list the sources in defense.html.

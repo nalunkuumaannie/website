@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore genetically modified crop examples, their traits and agricultural uses.">
+<title>Fieldguide — GMO Crop Catalogue</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#catalogue">Skip to catalogue</a>
+<header class="bar"><div class="wrap nav">
+<a class="brand" href="./"><span class="mark" aria-hidden="true">✳</span> Fieldguide</a>
+<nav aria-label="Main navigation"><a href="#catalogue">Catalogue</a><a href="#learn">GMO basics</a><a class="defense" href="defense.html">Defense guide ↗</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap hero-inner">
+<p class="eyebrow">AGRICULTURAL BIOTECHNOLOGY</p>
+<h1>GMO crops<br>in agriculture</h1>
+<p class="intro">Explore crops with genetically modified varieties, the traits they were developed for, and the products made from them.</p>
+<a class="button lime" href="#catalogue">Explore the catalogue <span aria-hidden="true">↓</span></a>
+</div><span class="photo-label">Agricultural landscape illustration</span></section>
+<section id="catalogue" class="wrap catalogue">
+<div class="section-top"><div><p class="eyebrow">CROP CATALOGUE</p><h2>From field to food</h2></div><p>Compare the traits and uses of four crop examples.</p></div>
+<div class="tools">
+<div class="filters" role="group" aria-label="Filter by crop group">
+<button type="button" data-category="all" aria-pressed="true">All crops</button>
+<button type="button" data-category="Grain" aria-pressed="false">Grains</button>
+<button type="button" data-category="Oilseed" aria-pressed="false">Oilseeds</button>
+<button type="button" data-category="Fruit" aria-pressed="false">Fruit</button>
+</div>
+<label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search crops, traits or uses" aria-label="Search crops, traits or uses"></label>
+</div>
+<p id="count" class="count" role="status"></p>
+<noscript><p>Enable JavaScript to use the crop catalogue and enquiry form.</p></noscript>
+<div id="cards" class="cards"></div>
+<p id="empty" class="empty" hidden>No matching crops. Try another search or select a different category.</p>
+</section>
+<section id="learn" class="learn"><div class="wrap learning">
+<div><p class="eyebrow">GMO BASICS</p><h2>Understand the trait</h2><p>GMO stands for genetically modified organism. In this guide, it refers to crop varieties developed through genetic engineering. Traits and uses vary by variety.</p></div>
+<div>
+<details open><summary>Are all crops in these categories genetically modified?</summary><p>Each entry describes an example of a genetically modified variety or trait. The photos show the crop species for identification.</p></details>
+<details><summary>Why do farmers use some GMO varieties?</summary><p>Some varieties have traits that address a particular production problem, such as damage from certain insects or disease. Their suitability depends on the crop, variety and local conditions.</p></details>
+<details><summary>Where can I verify the examples?</summary><p>Read the <a href="https://www.fda.gov/food/agricultural-biotechnology/gmo-crops-animal-food-and-beyond">FDA crop guide</a> and the <a href="https://www.ams.usda.gov/rules-regulations/be/bioengineered-foods-list">USDA list of bioengineered foods</a>. The catalogue presents international educational examples.</p></details>
+</div></div></section>
+<section class="wrap enquiry" id="enquiry">
+<div><p class="eyebrow">CROP ENQUIRIES</p><h2>Ask about a crop</h2><p>Submit an enquiry and keep the reference number for your demonstration. Use sample contact details during the defense.</p></div>
+<form id="enquiry-form" method="post" action="api.php">
+<label for="crop">Crop</label><select id="crop" name="crop" required><option value="">Select a crop</option></select>
+<div class="form-row"><div><label for="username">Name</label><input id="username" name="name" minlength="2" maxlength="80" autocomplete="name" required></div>
+<div><label for="email">Email</label><input id="email" name="email" type="email" maxlength="150" autocomplete="email" required></div></div>
+<label for="message">Question</label><textarea id="message" name="message" minlength="10" maxlength="1000" rows="4" required></textarea>
+<button class="button green" type="submit">Send enquiry <span aria-hidden="true">↗</span></button>
+<p id="form-status" class="status" role="status"></p>
+</form>
+</section>
+</main>
+<footer><div class="wrap foot"><a class="brand" href="./"><span class="mark" aria-hidden="true">✳</span> Fieldguide</a><span>Web Design and Application Development mini project</span><a href="defense.html#credits">Sources and photo credits</a></div></footer>
+</body></html>
